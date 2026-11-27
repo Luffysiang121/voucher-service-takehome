@@ -17,12 +17,21 @@ public class CampaignController {
     }
 
     @GetMapping("/{id}/stats")
-    public CampaignStats stats(@PathVariable Long id) {
+    public CampaignStats stats(
+        @PathVariable Long id
+    ) {
         return campaignStatsService.getStats(id);
     }
 
     @GetMapping("/by-client/{clientCode}/stats")
-    public List<CampaignStats> statsByClient(@PathVariable String clientCode) {
+    public List<CampaignStats> statsByClient(
+        @PathVariable String clientCode
+    ) {
         return campaignStatsService.getStatsForClient(clientCode);
+    }
+
+    @GetMapping("/list")
+    public List<CampaignStats> listStats() {
+        return campaignStatsService.getAllStats();
     }
 }

@@ -54,10 +54,18 @@ public class CampaignStatsService {
     }
 
     public List<CampaignStats> getStatsForClient(String clientCode) {
-        List<CampaignStats> out = new ArrayList<>();
+        List<CampaignStats> result = new ArrayList<>();
         for (Campaign c : campaignRepository.findByClientCode(clientCode)) {
-            out.add(getStats(c.getId()));
+            result.add(getStats(c.getId()));
         }
-        return out;
+        return result;
     }
+
+    public List<CampaignStats> getAllStats() {
+            List<CampaignStats> result = new ArrayList<>();
+            for (Campaign c : campaignRepository.findAll()) {
+                result.add(getStats(c.getId()));
+            }
+            return result;
+        }
 }

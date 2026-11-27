@@ -13,13 +13,17 @@ public class VoucherController {
     private VoucherService voucherService;
 
     @PostMapping("/{code}/redeem")
-    public RedeemResponse redeem(@PathVariable String code,
-                                 @RequestParam String userId) {
+    public RedeemResponse redeem(
+        @PathVariable String code,
+        @RequestParam String userId
+    ) {
         return voucherService.redeem(code, userId);
     }
 
     @PostMapping("/{code}/void")
-    public RedeemResponse voidVoucher(@PathVariable String code) {
+    public RedeemResponse voidVoucher(
+        @PathVariable String code
+    ) {
         return voucherService.voidVoucher(code);
     }
 }
